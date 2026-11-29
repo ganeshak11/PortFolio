@@ -81,7 +81,9 @@ export async function generateMetadata({ params }: BlogPostProps): Promise<Metad
     const url = `${DOMAIN}/blog/${slug}`;
     const description = post.excerpt || post.hook || `${post.title} — by Ganesh Angadi`;
     const imagePath = getBlogImage(slug);
-    const ogImage = `${DOMAIN}${imagePath}`;
+    // No hand-made image for this post: use the generated 1200x630 card instead of the profile photo.
+    const generated = imagePath === "/profile.png";
+    const ogImage = generated ? `${DOMAIN}/og/blog/${slug}` : `${DOMAIN}${imagePath}`;
 
     return {
         title: `${post.title} | Ganesh Angadi`,
@@ -96,7 +98,7 @@ export async function generateMetadata({ params }: BlogPostProps): Promise<Metad
             publishedTime: post.date,
             authors: ["Ganesh Angadi"],
             tags: post.tags,
-            images: [{ url: ogImage, width: 800, height: 800, alt: post.title }],
+            images: [{ url: ogImage, width: generated ? 1200 : 800, height: generated ? 630 : 800, alt: post.title }],
         },
         twitter: {
             card: "summary_large_image",
