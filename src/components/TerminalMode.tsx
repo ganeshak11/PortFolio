@@ -2,7 +2,6 @@
 
 import { useState, useRef, useEffect } from "react";
 import { m, AnimatePresence  } from "framer-motion";
-import MatrixRain from "./MatrixRain";
 import { useTheme } from "@/components/ThemeProvider";
 
 const FILE_SYSTEM = {
@@ -263,7 +262,6 @@ export default function TerminalMode({ onExit }: { onExit: () => void }) {
     const [input, setInput] = useState("");
     const [currentDir, setCurrentDir] = useState("/");
     const [showCommands, setShowCommands] = useState(true);
-    const [showMatrix, setShowMatrix] = useState(false);
     const terminalRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
 
@@ -444,13 +442,6 @@ Ganesh Angadi — Systems Engineer (distributed systems, cloud, networking, DevO
                 }
                 break;
                 
-            case "matrix":
-                setShowMatrix(prev => !prev);
-                setHistory((prev) => [
-                    ...prev,
-                    makeEntry("output", "Initializing Matrix Protocol...\\n"),
-                ]);
-                break;
 
             case "resume":
                 setHistory((prev) => [
@@ -503,7 +494,6 @@ or go directly to /resume.html
                 flexDirection: "column",
             }}
         >
-            {showMatrix && <MatrixRain />}
             {/* Terminal Header */}
             <div
                 style={{

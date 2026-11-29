@@ -16,6 +16,7 @@ type Item = {
     quote?: string;
     quoteBy?: string;
     docs?: { label: string; href: string }[];
+    stats?: { n: string; l: string }[];
 };
 
 const ITEMS: Item[] = [
@@ -33,6 +34,11 @@ const ITEMS: Item[] = [
         ],
         tags: ["WebRTC", "Telnyx", "Deepgram", "Node.js", "PostgreSQL", "CI/CD", "Next.js"],
         meta: "Verified · KT-INT-005",
+        stats: [
+            { n: "<100ms", l: "live coaching latency" },
+            { n: "2+ mo", l: "owned deployments" },
+            { n: "0", l: "downtime on restarts" },
+        ],
         quote: "If circumstances permitted, I would gladly retain Ganesh as a full-time member of our engineering team.",
         quoteBy: "Rananjay Kandamwar, Co-Founder & CEO, Kridtech",
         docs: [
@@ -83,6 +89,14 @@ export default function Achievements() {
                                     <ul className="tl-desc" style={{ margin: "10px 0 0", paddingLeft: 18, display: "grid", gap: 6, listStyle: "disc" }}>
                                         {item.points.map((pt) => <li key={pt}>{pt}</li>)}
                                     </ul>
+                                )}
+
+                                {item.stats && (
+                                    <div className="stat-strip">
+                                        {item.stats.map((st) => (
+                                            <div key={st.l}><b>{st.n}</b><span>{st.l}</span></div>
+                                        ))}
+                                    </div>
                                 )}
 
                                 {item.quote && (

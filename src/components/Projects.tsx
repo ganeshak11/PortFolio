@@ -15,6 +15,8 @@ type ProjectData = {
     statusColor: string;
     stack: string[];
     intro: string;
+    /** One factual line shown on the closed card. */
+    outcome?: string;
     highlights: { title: string; desc: string }[];
     /** Which highlight to show on the closed card (default: the first). */
     cardHighlight?: number;
@@ -36,6 +38,7 @@ const PROJECTS: ProjectData[] = [
         live: "https://my-suru-bus.vercel.app/live",
         badge: "largest by scale",
         tagline: "Real-Time Bus Tracking & Fleet Management",
+        outcome: "Live GPS over WebSockets, from driver app to a public map, with an admin dashboard.",
         cardHighlight: 3,
         status: "Live demo · simulated bus",
         statusColor: "var(--status-ok)",
@@ -62,6 +65,7 @@ const PROJECTS: ProjectData[] = [
         image: "/projects/frost-preview.jpg",
         badge: "this site's look",
         tagline: "My first fully custom KDE Plasma 6 theme",
+        outcome: "One palette styles my whole desktop, from the boot screen to the code editor.",
         status: "Daily driver",
         statusColor: "var(--status-ok)",
         stack: ["KDE Plasma 6", "QML", "Python", "Kvantum", "SDDM", "Bash"],
@@ -83,6 +87,7 @@ const PROJECTS: ProjectData[] = [
         github: "https://github.com/ganeshak11/devcard-ganeshak11",
         image: "/projects/devcard-preview.jpg",
         tagline: "npx -y ganeshak11 — my CLI business card",
+        outcome: "Run one command to get my bio, skills and links in your terminal.",
         command: "npx -y ganeshak11",
         status: "Published on npm",
         statusColor: "var(--status-ok)",
@@ -102,6 +107,7 @@ const PROJECTS: ProjectData[] = [
         name: "mechkeys",
         github: "https://github.com/ganeshak11/mechkeys",
         tagline: "Mechanical keyboard sounds for any keyboard",
+        outcome: "A small Rust daemon that plays a switch sound on every key press, with 26 sound packs.",
         status: "Hobby",
         statusColor: "var(--accent)",
         stack: ["Rust", "evdev", "rodio", "Unix sockets", "Python"],
@@ -122,6 +128,7 @@ const PROJECTS: ProjectData[] = [
         name: "Portfolio Infrastructure",
         github: "https://github.com/ganeshak11/PortFolio/tree/main",
         tagline: "Zero-to-Production DevOps Pipeline",
+        outcome: "Manual deploys replaced by an automated CI/CD pipeline with Infrastructure as Code.",
         status: "Deployed",
         statusColor: "var(--status-ok)",
         stack: ["Docker", "Terraform", "AWS EC2", "GitHub Actions", "Minikube"],
@@ -143,6 +150,7 @@ const PROJECTS: ProjectData[] = [
         name: "FortisObserve",
         github: "https://github.com/ganeshak11/FortisObserve",
         tagline: "Telemetry & Command Center",
+        outcome: "Self-hosted visitor analytics that captures traffic in real time.",
         status: "Deployed",
         statusColor: "var(--status-ok)",
         stack: ["Next.js", "Supabase", "WebGL", "TOTP"],
@@ -162,6 +170,7 @@ const PROJECTS: ProjectData[] = [
         name: "CI/CD Sentinel",
         github: "https://github.com/ganeshak11/CI-CD_Sentinel",
         tagline: "Deployment Observability & Recovery Layer",
+        outcome: "Deployment history, health polling and one-click recovery in one dashboard.",
         cardHighlight: 1,
         status: "College project · ~80%",
         statusColor: "var(--status-warn)",
@@ -278,6 +287,8 @@ function Detail({ project }: { project: Project }) {
                 </div>
             </div>
 
+            <p className="proj-intro" style={{ marginTop: 16, maxWidth: 760 }}>{project.intro}</p>
+
             {project.command && <CommandCopy command={project.command} />}
 
             <div className="row-wrap" style={{ marginTop: 16 }}>
@@ -352,8 +363,8 @@ function ProjectGrid({ items, openKey, setOpenKey }: { items: Project[]; openKey
                                     {p.badge && <span className="chip" style={{ alignSelf: "flex-start" }}>{p.badge}</span>}
                                     <h3 className="proj-name">{p.name}</h3>
                                     <p className="proj-tag">{p.tagline}</p>
-                                    <p className="proj-intro">{p.intro}</p>
                                     {(() => {
+                                        if (p.outcome) return <p className="proj-intro">{p.outcome}</p>;
                                         const h = p.highlights[p.cardHighlight ?? 0];
                                         return h ? (
                                             <p className="proj-hl"><b>{h.title}</b> {h.desc}</p>
