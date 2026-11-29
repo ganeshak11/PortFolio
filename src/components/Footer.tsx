@@ -11,6 +11,8 @@ export default function Footer() {
                     <Link href="/">home</Link>
                     <Link href="/about">about</Link>
                     <Link href="/fortis">fortis</Link>
+                    <Link href="/now">now</Link>
+                    <Link href="/uses">uses</Link>
                     <Link href="/built">built</Link>
                     <Link href="/blog">blog</Link>
                     <a href="/resume.html" target="_blank" rel="noopener noreferrer">resume</a>
