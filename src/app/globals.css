@@ -1409,3 +1409,22 @@ section[id] { scroll-margin-top: 96px; }
 }
 
 .fx-more { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+
+/* ─── /built ───────────────────────────────────────────────────── */
+.built { display: grid; gap: 16px; padding-bottom: clamp(48px, 8vw, 88px); }
+.built-card { padding: clamp(18px, 3vw, 28px); }
+.built-card h2 { font-family: var(--font-sans); font-weight: 650; letter-spacing: -0.02em; font-size: clamp(20px, 2.6vw, 26px); margin-bottom: 14px; }
+.built-card p { color: var(--fg-2); line-height: 1.7; font-size: 15px; max-width: 760px; }
+.built-list { display: grid; }
+.built-list > div { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--border); }
+.built-list > div:first-child { border-top: none; padding-top: 0; }
+.built-list dt { font-family: var(--font-mono); font-size: 12.5px; color: var(--fg); font-weight: 600; }
+.built-list dd { color: var(--fg-2); font-size: 15px; line-height: 1.6; }
+.built-table-wrap { overflow-x: auto; margin: 16px 0; }
+.built-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 13px; }
+.built-table th, .built-table td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.built-table thead th { color: var(--muted); font-weight: 500; font-size: 12px; }
+.built-table tbody th { color: var(--fg); font-weight: 600; }
+.built-table td { color: var(--status-ok); }
+.built-note { margin-top: 12px; color: var(--muted) !important; font-size: 14px !important; }
+@media (max-width: 640px) { .built-list > div { grid-template-columns: 1fr; gap: 4px; } }
