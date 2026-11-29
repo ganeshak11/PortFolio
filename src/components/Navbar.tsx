@@ -112,7 +112,7 @@ export default function Navbar({ reading = false }: { reading?: boolean }) {
 
     const mode = wide ? (atTop || hover || focused ? "full" : "compact") : (open ? "open" : "compact");
 
-    const pageLabel = pathname.startsWith("/blog") ? "Blog" : pathname.startsWith("/about") ? "About" : "";
+    const pageLabel = pathname.startsWith("/blog") ? "Blog" : pathname.startsWith("/about") ? "About" : pathname.startsWith("/fortis") ? "Fortis" : pathname.startsWith("/now") ? "Now" : pathname.startsWith("/uses") ? "Uses" : pathname.startsWith("/built") ? "How it's built" : "";
     const sectionLabel = SECTIONS.find((s) => s.id === active)?.label;
     const label = reading
         ? "Reading"

@@ -74,16 +74,18 @@ function Node({ name, sub, hub }: { name: string; sub: string; hub?: boolean }) 
     );
 }
 
-export default function FortisEcosystem() {
+export default function FortisEcosystem({ full = false }: { full?: boolean }) {
     return (
-        <section id="fortis" className="section fortis">
+        <section id={full ? undefined : "fortis"} className="section fortis">
             <div className="wrap">
-                <SectionHead
-                    index="03"
-                    cmd="cat fortis/README.md"
-                    title={<>Fortis <em>Ecosystem</em></>}
-                    lede="My main project since July 2026. The docs are the specification: the code has to follow them, and a broken MUST rule blocks a release."
-                />
+                {!full && (
+                    <SectionHead
+                        index="03"
+                        cmd="cat fortis/README.md"
+                        title={<>Fortis <em>Ecosystem</em></>}
+                        lede="My main project since July 2026. The docs are the specification: the code has to follow them, and a broken MUST rule blocks a release."
+                    />
+                )}
 
                 {/* Hero panel */}
                 <Reveal className="panel fx-hero">
@@ -117,6 +119,8 @@ export default function FortisEcosystem() {
                     </div>
                 </Reveal>
 
+                {full ? (
+                <>
                 {/* Why + hardest part */}
                 <div className="fx-story">
                     <Reveal className="panel fx-why">
@@ -219,7 +223,7 @@ export default function FortisEcosystem() {
                 </Reveal>
 
                 {/* Fortis family */}
-                <div style={{ marginTop: 56 }}>
+                <div id="family" style={{ marginTop: 56 }}>
                     <p className="cap" style={{ margin: "0 4px 16px" }}><span className="dot" style={{ color: "var(--muted)" }} />03.1 · the Fortis family</p>
                     <div className="cards-3">
                         {FAMILY.map((f, i) => (
@@ -248,6 +252,16 @@ export default function FortisEcosystem() {
                         ))}
                     </div>
                 </div>
+                </>
+                ) : (
+                    <Reveal className="fx-more" delay={0.05}>
+                        <div className="row-wrap" style={{ gap: 8 }}>
+                            <span className="mono" style={{ fontSize: 12, color: "var(--muted)" }}>also in the family →</span>
+                            {FAMILY.map((f) => <a key={f.name} href="/fortis#family" className="chip">{f.name}</a>)}
+                        </div>
+                        <a href="/fortis" className="btn">The full story, architecture and security model <ArrowUpRight size={14} /></a>
+                    </Reveal>
+                )}
             </div>
         </section>
     );

@@ -100,8 +100,8 @@ export function HeroContent({ onTerminalOpen }: { isMobile?: boolean; onTerminal
                     </p>
 
                     <div className="hero-ctas">
-                        <a href="#fortis" className="btn primary">
-                            See Fortis <ArrowDown size={14} />
+                        <a href="#demo" className="btn primary">
+                            See it work <ArrowDown size={14} />
                         </a>
                         <a href="/resume.html" target="_blank" rel="noopener noreferrer" className="btn">
                             Resume <ArrowUpRight size={14} />
