@@ -71,6 +71,12 @@ export default function About() {
                             </a>
                             <a href="/about" className="btn">More about me</a>
                         </div>
+                        <p className="mono" style={{ fontSize: 12.5, color: "var(--muted)", display: "flex", flexWrap: "wrap", gap: "6px 16px" }}>
+                            <a href="/now" className="link">/now</a>
+                            <a href="/uses" className="link">/uses</a>
+                            <a href="/built" className="link">how this site was built</a>
+                            <a href="/fortis" className="link">the Fortis story</a>
+                        </p>
                         <div style={{ height: 1, background: "var(--border)" }} />
                         <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
                             <span className="mono" style={{ fontSize: 12, color: "var(--muted)" }}>follow →</span>

@@ -82,7 +82,7 @@ export default function Navbar({ reading = false }: { reading?: boolean }) {
             }
         };
         const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
-        if (!isHome) setActive(pathname.startsWith("/blog") ? "/blog" : "");
+        if (!isHome) setActive(NAV_LINKS.find((l) => l.href.startsWith("/") && pathname.startsWith(l.href))?.href ?? "");
         update();
         window.addEventListener("scroll", onScroll, { passive: true });
         window.addEventListener("resize", onScroll);
