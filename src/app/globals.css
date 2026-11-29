@@ -768,6 +768,7 @@ section[id] { scroll-margin-top: 96px; }
 .neofetch .head { grid-column: 1 / -1; color: var(--fg); }
 .neofetch .head b { color: var(--accent); font-weight: 600; }
 .neofetch .sep { grid-column: 1 / -1; color: var(--faint); }
+.neofetch .head, .neofetch .sep { font-weight: 400; }
 
 .swatches { display: flex; gap: 4px; margin-top: 10px; grid-column: 1 / -1; }
 .swatches i { width: 18px; height: 12px; border-radius: 2px; display: block; }
@@ -1337,7 +1338,7 @@ section[id] { scroll-margin-top: 96px; }
 }
 .sd-base { height: 8px; margin: 0 -10px; background: var(--border-strong); border-radius: 0 0 10px 10px; }
 .sd-line { margin: 0; color: var(--fg); overflow-wrap: anywhere; }
-.sd-prompt { color: var(--accent); }
+.sd-prompt { color: #ff6b81; }
 .sd-dim { color: var(--muted); }
 .sd-ok { color: var(--status-ok); }
 .sd-cursor { display: inline-block; width: 7px; height: 14px; background: var(--fg); vertical-align: -2px; margin-left: 2px; animation: blink 1s steps(1) infinite; }

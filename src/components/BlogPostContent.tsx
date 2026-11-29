@@ -725,7 +725,7 @@ export default function BlogPostContent({ post, slug, isStory }: { post: Post; s
                         {/* Author Metadata at the top */}
                         <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
                             <img
-                                src="/profile.png"
+                                src="/profile-avatar.webp"
                                 alt="Ganesh Angadi"
                                 style={{ width: 38, height: 38, borderRadius: "50%", objectFit: "cover", border: "1.5px solid var(--glass-border)" }}
                             />

@@ -6,7 +6,7 @@ import { m } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Terminal } from "lucide-react";
 
 const fade = (delay: number) => ({
-    initial: { opacity: 0, y: 12 },
+    initial: { opacity: 1, y: 12 },
     animate: { opacity: 1, y: 0 },
     transition: { delay, duration: 0.5, ease: [0.22, 1, 0.36, 1] as const },
 });

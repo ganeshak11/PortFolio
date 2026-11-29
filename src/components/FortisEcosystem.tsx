@@ -121,6 +121,7 @@ export default function FortisEcosystem({ full = false }: { full?: boolean }) {
 
                 {full ? (
                 <>
+                <h2 className="sr-only">Why it exists, how it works and how it is secured</h2>
                 {/* Why + hardest part */}
                 <div className="fx-story">
                     <Reveal className="panel fx-why">

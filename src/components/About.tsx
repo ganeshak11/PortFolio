@@ -37,19 +37,19 @@ export default function About() {
                                 <Image src="/portrait-dark.jpg" alt="Ganesh Angadi portrait" fill sizes="132px" style={{ objectFit: "cover" }} />
                             </div>
                             <dl>
-                                <div className="head"><b>ganesh</b>@<b>angadi</b></div>
-                                <div className="sep">-------------------</div>
+                                <dt className="head"><b>ganesh</b>@<b>angadi</b></dt>
+                                <dt className="sep" aria-hidden="true">-------------------</dt>
                                 {INFO.map(([k, v]) => (
                                     <div key={k} style={{ display: "contents" }}>
                                         <dt>{k}</dt>
                                         <dd style={k === "status" ? { color: "var(--status-ok)" } : undefined}>{v}</dd>
                                     </div>
                                 ))}
-                                <div className="swatches" aria-hidden="true">
+                                <dd className="swatches" aria-hidden="true">
                                     {["#0D0E11", "#1E1F24", "#34353D", "#9698A2", "#ECECF1", "#F21D43", "#34C759", "#FFB02E"].map((c) => (
                                         <i key={c} style={{ background: c }} />
                                     ))}
-                                </div>
+                                </dd>
                             </dl>
                         </div>
                     </Reveal>

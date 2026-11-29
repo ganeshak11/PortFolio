@@ -149,13 +149,13 @@ export default function Navbar({ reading = false }: { reading?: boolean }) {
                         onClick={() => (wide ? setHover(true) : setOpen(true))}
                         aria-expanded={mode === "open"}
                         aria-controls="island-links"
-                        aria-label={`Open navigation${label ? `, currently at ${label}` : ""}`}
                     >
                         <span className="i-live" aria-hidden="true" />
                         <span className="i-label">
                             {label ?? (time ? `Mysuru · ${time}` : "Menu")}
                             {reading && <> · <span ref={pctRef} className="i-pct">0%</span></>}
                         </span>
+                        <span className="sr-only">Open navigation</span>
                         <svg className="i-ring" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
                             <circle cx="10" cy="10" r={R} className="i-ring-bg" />
                             <circle ref={ringRef} cx="10" cy="10" r={R} className="i-ring-fg" strokeDasharray={C} strokeDashoffset={C} />
