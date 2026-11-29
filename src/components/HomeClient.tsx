@@ -13,7 +13,6 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 const TerminalMode = dynamic(() => import("@/components/TerminalMode"), { ssr: false });
 import FortisEcosystem from "@/components/FortisEcosystem";
-import DemoBand from "@/components/DemoBand";
 import LatestBlogs from "@/components/LatestBlogs";
 import { BlogPost } from "@/lib/blog";
 
@@ -113,8 +112,6 @@ export default function Home({ posts = [] }: { posts: BlogPost[] }) {
         <section id="hero" aria-label="Introduction">
           <Hero onTerminalOpen={() => setTerminalOpen(true)} />
         </section>
-
-        <DemoBand />
 
         <About />
 

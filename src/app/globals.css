@@ -1309,15 +1309,13 @@ section[id] { scroll-margin-top: 96px; }
 @media (prefers-reduced-motion: reduce) { .i-live { animation: none; } }
 
 /* ─── Fingerprint-sudo demo ────────────────────────────────────── */
-.demo-band { padding: clamp(32px, 5vw, 56px) 0 0; }
-.demo-band .demo-lede { margin: 0 4px 16px; display: flex; flex-direction: column; gap: 6px; }
-.demo-band h2 { font-family: var(--font-sans); font-weight: 650; letter-spacing: -0.02em; font-size: clamp(22px, 3vw, 30px); line-height: 1.15; }
-.demo-band .demo-lede p { color: var(--muted); font-size: 15px; max-width: 640px; }
+.fx-demo { margin-top: 16px; }
 
 .sd { overflow: hidden; }
 .sd-stage {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 90px 190px;
+  grid-template-columns: minmax(0, 520px) 90px 190px;
+  justify-content: center;
   align-items: center;
   gap: 14px;
   padding: clamp(18px, 3vw, 32px);
@@ -1328,7 +1326,7 @@ section[id] { scroll-margin-top: 96px; }
   border: 1px solid var(--border-strong);
   border-radius: 10px 10px 4px 4px;
   padding: 16px 18px;
-  min-height: 190px;
+  aspect-ratio: 16 / 10;
   font-family: var(--font-mono);
   font-size: 12.5px;
   line-height: 1.7;
@@ -1401,6 +1399,7 @@ section[id] { scroll-margin-top: 96px; }
 
 @media (max-width: 720px) {
   .sd-stage { grid-template-columns: 1fr; gap: 22px; }
+  .sd-screen { aspect-ratio: auto; min-height: 190px; }
   .sd-wire { display: none; }
   .sd-phone { width: 170px; }
 }

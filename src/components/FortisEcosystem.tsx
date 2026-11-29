@@ -2,6 +2,7 @@
 
 import { ArrowUpRight, Lock, KeyRound, Fingerprint, MonitorSmartphone, Camera, HardDriveDownload, ShieldCheck } from "lucide-react";
 import { SectionHead, Reveal } from "@/components/ui/SectionHead";
+import SudoDemo from "@/components/SudoDemo";
 
 const REPO = "https://github.com/Fortis-OS/fortis-ecosystem";
 
@@ -118,6 +119,12 @@ export default function FortisEcosystem({ full = false }: { full?: boolean }) {
                         </div>
                     </div>
                 </Reveal>
+
+                {!full && (
+                    <div id="demo" className="fx-demo">
+                        <SudoDemo />
+                    </div>
+                )}
 
                 {full ? (
                 <>
