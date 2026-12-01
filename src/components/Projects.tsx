@@ -3,13 +3,14 @@
 import { Fragment, useRef, useState } from "react";
 import Image from "next/image";
 import { m, AnimatePresence } from "framer-motion";
-import { Plus, Minus, ArrowUpRight, Copy, Check } from "lucide-react";
+import { Plus, Minus, ArrowUpRight, Copy, Check, Download } from "lucide-react";
 import { SectionHead, Reveal } from "@/components/ui/SectionHead";
 
 type ProjectData = {
     num: string;
     name: string;
-    github: string;
+    /** Omitted for private repos: no "View on GitHub" button. */
+    github?: string;
     tagline: string;
     status: string;
     statusColor: string;
@@ -28,6 +29,8 @@ type ProjectData = {
     live?: string;
     /** A shell command to try the project, shown with a copy button. */
     command?: string;
+    /** A file to download and install, shown as the main button. */
+    download?: { href: string; label: string; size: string; note: string };
 };
 
 const PROJECTS: ProjectData[] = [
@@ -83,6 +86,35 @@ const PROJECTS: ProjectData[] = [
     },
     {
         num: "03",
+        name: "Frost Mobile",
+        image: "/projects/frost-mobile-preview.jpg",
+        badge: "install it",
+        tagline: "The Frost desktop look as an Android launcher",
+        outcome: "Dark glass home screen, Spotlight search and notes over any app; phone and laptop as one machine.",
+        status: "Daily driver · Android 12+",
+        statusColor: "var(--status-ok)",
+        stack: ["Kotlin", "Jetpack Compose", "Android", "Tailscale"],
+        intro: "A home screen app for Android in the same Frost palette as my desktop: a desk page with a clock, search, widgets, apps and an editable dock; a column of Frost widgets (music with beat bars, weather, screen time, calendar); an A-Z app list; and Spotlight for apps, contacts, maths, units and web shortcuts. Frost Notes floats over any app and syncs with the laptop over Frost Link.",
+        highlights: [
+            { title: "Spotlight on a phone", desc: "Swipe up: apps, contacts, settings, a calculator, units and currencies, files and web shortcuts in one search" },
+            { title: "Frost Notes everywhere", desc: "A thin red strip over any app opens Markdown notes, saved as you type and shared with the laptop" },
+            { title: "Frost icons", desc: "Every app's own symbol redrawn in Frost red on a glass tile, made on the phone" },
+            { title: "Plays nice with UPI apps", desc: "Double-tap to lock without leaving an accessibility service on, so banking and UPI apps keep working" },
+        ],
+        limitations: [
+            "Built and tested on one phone (Infinix GT 20 Pro, Android 16)",
+            "Double-tap to lock needs a one-time adb command",
+            "Frost Link and the laptop cards need the Frost desktop on Tailscale",
+        ],
+        download: {
+            href: "/downloads/frost-mobile.apk",
+            label: "Install on Android",
+            size: "2.9 MB APK",
+            note: "Open it on your phone, allow installs from your browser, then press Home and pick Frost. Optional, for double-tap to lock: adb shell pm grant org.frost.launcher android.permission.WRITE_SECURE_SETTINGS",
+        },
+    },
+    {
+        num: "04",
         name: "DevCard",
         github: "https://github.com/ganeshak11/devcard-ganeshak11",
         image: "/projects/devcard-preview.jpg",
@@ -103,7 +135,7 @@ const PROJECTS: ProjectData[] = [
         ],
     },
     {
-        num: "04",
+        num: "05",
         name: "mechkeys",
         github: "https://github.com/ganeshak11/mechkeys",
         tagline: "Mechanical keyboard sounds for any keyboard",
@@ -124,7 +156,7 @@ const PROJECTS: ProjectData[] = [
     },
     {
         group: "earlier",
-        num: "05",
+        num: "06",
         name: "Portfolio Infrastructure",
         github: "https://github.com/ganeshak11/PortFolio/tree/main",
         tagline: "Zero-to-Production DevOps Pipeline",
@@ -146,7 +178,7 @@ const PROJECTS: ProjectData[] = [
     },
     {
         group: "earlier",
-        num: "06",
+        num: "07",
         name: "FortisObserve",
         github: "https://github.com/ganeshak11/FortisObserve",
         tagline: "Telemetry & Command Center",
@@ -166,7 +198,7 @@ const PROJECTS: ProjectData[] = [
     },
     {
         group: "earlier",
-        num: "07",
+        num: "08",
         name: "CI/CD Sentinel",
         github: "https://github.com/ganeshak11/CI-CD_Sentinel",
         tagline: "Deployment Observability & Recovery Layer",
@@ -281,15 +313,28 @@ function Detail({ project }: { project: Project }) {
                             Demo site <ArrowUpRight size={13} />
                         </a>
                     )}
-                    <a href={project.github} target="_blank" rel="me noopener noreferrer" className="btn sm">
-                        View on GitHub <ArrowUpRight size={13} />
-                    </a>
+                    {project.download && (
+                        <a href={project.download.href} download className="btn sm primary">
+                            <Download size={13} /> {project.download.label}
+                        </a>
+                    )}
+                    {project.github && (
+                        <a href={project.github} target="_blank" rel="me noopener noreferrer" className="btn sm">
+                            View on GitHub <ArrowUpRight size={13} />
+                        </a>
+                    )}
                 </div>
             </div>
 
             <p className="proj-intro" style={{ marginTop: 16, maxWidth: 760 }}>{project.intro}</p>
 
             {project.command && <CommandCopy command={project.command} />}
+
+            {project.download && (
+                <p className="proj-intro" style={{ marginTop: 12, maxWidth: 760, fontSize: 13, opacity: 0.75 }}>
+                    {project.download.size}. {project.download.note}
+                </p>
+            )}
 
             <div className="row-wrap" style={{ marginTop: 16 }}>
                 {project.stack.map((t) => <span key={t} className="chip">{t}</span>)}
